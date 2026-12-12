@@ -1,8 +1,13 @@
 package main
 
 import (
+	"database/sql"
 	"fmt"
-	"interface/storage/memory"
+	"log"
+
+	"interface/storage/sqlite"
+
+	_ "modernc.org/sqlite"
 )
 
 type Storer interface {
@@ -11,12 +16,36 @@ type Storer interface {
 }
 
 func main() {
-	storage := memory.NewStorage()
+	// storage := memory.NewStorage()
 
-	err := saveAndPrint(storage)
+	db, err := sql.Open("sqlite", "app.db")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	storage, err := initSqliteStorage(db)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	err = saveAndPrint(storage)
 	if err != nil {
 		fmt.Printf("Error occured: %s\n", err.Error())
 	}
+}
+
+func initSqliteStorage(db *sql.DB) (*sqlite.Storage, error) {
+	_, err := db.Exec(`
+		CREATE TABLE IF NOT EXISTS data (
+			id INTEGER PRIMARY KEY,
+			value TEXT NOT NULL
+		)
+	`)
+	if err != nil {
+		return nil, err
+	}
+
+	return sqlite.NewStorage(db), nil
 }
 
 func saveAndPrint(storage Storer) error {
