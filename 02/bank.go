@@ -13,10 +13,22 @@ func NewBankAccount(initBalance float64) *BankAccount {
 }
 
 func (a *BankAccount) Deposit(amount float64) {
+	if amount < 0 {
+		return
+	}
+
 	a.balance += amount
 }
 
 func (a *BankAccount) Withdraw(amount float64) {
+	if amount < 0 {
+		return
+	}
+
+	if a.balance < amount {
+		return
+	}
+
 	a.balance -= amount
 }
 
