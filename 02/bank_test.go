@@ -1,4 +1,4 @@
-package bank
+package main
 
 import (
 	"testing"
