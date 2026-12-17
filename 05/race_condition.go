@@ -21,11 +21,6 @@ import (
 При большем числе ядер и параллельно выполняющимся потоков ситуация только ухудшается
 */
 
-func main() {
-	// counter()
-	counterFixed()
-}
-
 func counter() {
 	numOfGorutines := 10
 	counter := 0
