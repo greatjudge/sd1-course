@@ -1,5 +1,13 @@
 package main
 
+/*
+пример mutext - mutex_example.go потокобезопасный кеш
+пример semaphore - semaphore_example.go ограничение числа паралельных обращений к внешнему ресурсу
+пример atomic - atomic_example.go инкремент метрик
+пример executors - tasks_example.go worker pool для обработки массива url
+пример events - event_example.go graceful shutdown
+*/
+
 func main() {
 	// runSemaphoreExample()
 	// runAtomicExample()
