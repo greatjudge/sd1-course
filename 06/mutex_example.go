@@ -4,18 +4,18 @@ import "sync"
 
 // Потокобезопасный кеш
 type Cache struct {
-	data map[string]interface{}
+	data map[string]any
 	mu   *sync.RWMutex
 }
 
 func NewCache() *Cache {
 	return &Cache{
-		data: make(map[string]interface{}),
+		data: make(map[string]any),
 		mu:   &sync.RWMutex{},
 	}
 }
 
-func (c *Cache) Get(key string) (interface{}, bool) {
+func (c *Cache) Get(key string) (any, bool) {
 	c.mu.RLock()
 	defer c.mu.RUnlock()
 
@@ -23,7 +23,7 @@ func (c *Cache) Get(key string) (interface{}, bool) {
 	return value, ok
 }
 
-func (c *Cache) Set(key string, value interface{}) {
+func (c *Cache) Set(key string, value any) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 
